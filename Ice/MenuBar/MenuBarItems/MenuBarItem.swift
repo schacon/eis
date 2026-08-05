@@ -226,15 +226,20 @@ private extension MenuBarItemInfo {
     /// it is a valid menu bar item window. Only call this initializer if you are
     /// certain that the window is valid.
     init(uncheckedItemWindow itemWindow: WindowInfo) {
-        if let bundleIdentifier = itemWindow.owningApplication?.bundleIdentifier {
+        let title = itemWindow.title ?? ""
+        self.title = title
+
+        // As of macOS 26, status items are hosted out of process, so every menu
+        // bar item window reports Control Center as its owning application. That
+        // makes the owner useless for recognizing our own control items, which
+        // would otherwise be missing and cause the item cache to be cleared.
+        // Their identifiers are still carried as window titles, so match on those.
+        if ControlItem.Identifier(rawValue: title) != nil {
+            self.namespace = .ice
+        } else if let bundleIdentifier = itemWindow.owningApplication?.bundleIdentifier {
             self.namespace = Namespace(bundleIdentifier)
         } else {
             self.namespace = .null
-        }
-        if let title = itemWindow.title {
-            self.title = title
-        } else {
-            self.title = ""
         }
     }
 }
