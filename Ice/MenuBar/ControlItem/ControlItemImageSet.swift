@@ -13,7 +13,7 @@ struct ControlItemImageSet: Codable, Hashable, Identifiable {
         case door = "Door"
         case dot = "Dot"
         case ellipsis = "Ellipsis"
-        case iceCube = "Ice Cube"
+        case iceCube = "Eis Cube"
         case sunglasses = "Sunglasses"
         case custom = "Custom"
     }
