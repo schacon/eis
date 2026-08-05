@@ -474,6 +474,30 @@ extension NSStatusItem {
     }
 }
 
+// MARK: - NSWindow
+
+extension NSWindow {
+    /// The identifier of the window's underlying window server window, or `nil`
+    /// if the window doesn't have one.
+    ///
+    /// `windowNumber` is an `Int`, but a `CGWindowID` is a `UInt32`, and AppKit
+    /// doesn't guarantee that the former fits inside the latter. A window that
+    /// has no window device reports a placeholder instead of a real identifier:
+    /// historically zero or a negative value, but as of macOS 26 a status item's
+    /// window reports `1 << 32`, which overflows `CGWindowID`. Converting such a
+    /// value with `CGWindowID.init(_:)` traps, so validate the range and treat
+    /// anything outside it as "no window", which callers already handle.
+    var validWindowID: CGWindowID? {
+        guard
+            windowNumber > 0,
+            let windowID = CGWindowID(exactly: windowNumber)
+        else {
+            return nil
+        }
+        return windowID
+    }
+}
+
 // MARK: - Publisher
 
 extension Publisher {
