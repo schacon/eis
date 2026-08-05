@@ -5,6 +5,32 @@
 
 import SwiftUI
 
+extension Color {
+    /// The backdrop of the layout bar in the Menu Bar Layout settings pane.
+    ///
+    /// Menu bar item images are captured as template glyphs, which are usually
+    /// white, so a backdrop that matches the menu bar renders them invisible
+    /// against a light menu bar. This blue is dark enough for white glyphs and
+    /// light enough for the dark and colored images that some apps use.
+    static let layoutBarEditorBackground = Color(red: 0.22, green: 0.31, blue: 0.55)
+}
+
+extension View {
+    /// Returns a view that is drawn in the style of the layout bar in the
+    /// Menu Bar Layout settings pane.
+    ///
+    /// Unlike ``layoutBarStyle(appState:averageColorInfo:)``, this style does not
+    /// follow the color of the menu bar. The pane is an editor rather than an
+    /// overlay, so a stable backdrop that always shows the item images matters
+    /// more than resembling the menu bar.
+    ///
+    /// - Note: The view this modifier is applied to must be transparent, or the
+    ///   style will be drawn incorrectly.
+    func layoutBarEditorStyle() -> some View {
+        background(Color.layoutBarEditorBackground)
+    }
+}
+
 extension View {
     /// Returns a view that is drawn in the style of a layout bar.
     ///
