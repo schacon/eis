@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eis — a tidier menu bar for macOS</title>
+<meta name="description" content="Eis hides the menu bar icons you don't need right now, and brings them back the moment you do. A menu bar manager for macOS 14 and later.">
+<link rel="icon" href="eis-icon.png" type="image/png">
+<meta property="og:title" content="Eis — a tidier menu bar for macOS">
+<meta property="og:description" content="Eis hides the menu bar icons you don't need right now, and brings them back the moment you do.">
+<meta property="og:image" content="eis-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══ The signature: a live macOS menu bar. It is the page chrome and the demo. ══ -->
+<div class="menubar" id="menubar">
+  <div class="menubar__inner">
+    <div class="menubar__left">
+      <img class="menubar__icon" src="eis-icon.png" alt="" width="18" height="18">
+      <span class="menubar__app">Eis</span>
+      <span class="menubar__menu">Layout</span>
+      <span class="menubar__menu">Appearance</span>
+      <span class="menubar__menu">Hotkeys</span>
+    </div>
+
+    <div class="menubar__right">
+      <span class="dividerwrap">
+        <button class="divider" id="divider" aria-pressed="false" aria-controls="hiddenItems"
+                aria-label="Hide the menu bar icons to the right">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5.5 8l4.5 5"/></svg>
+        </button>
+        <!-- Anchored to the divider itself, so it tracks it through the collapse -->
+        <p class="hint" id="hint">
+          <svg viewBox="0 0 12 22" aria-hidden="true"><path d="M6 21V3"/><path d="M1.5 7.5 6 2.5l4.5 5"/></svg>
+          That bar is real.<br>Click to hide these.
+        </p>
+      </span>
+
+      <div class="items items--hidden" id="hiddenItems">
+        <span class="item" title="Bluetooth"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M8 3l2.7 2.6-5.4 4.8M8 13l2.7-2.6-5.4-4.8"/></svg></span>
+        <span class="item" title="Focus"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.8 5.8 0 1 0 13 9.6Z"/></svg></span>
+        <span class="item" title="Sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3.2 4 5.8H2v4.4h2L7 12.8z"/><path d="M9.6 6.2a2.6 2.6 0 0 1 0 3.6M11.6 4.4a5.2 5.2 0 0 1 0 7.2"/></svg></span>
+        <span class="item" title="Spotlight"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg></span>
+      </div>
+
+      <div class="items">
+        <span class="item" title="Wi-Fi"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 5.5a9 9 0 0 1 13 0M4 8.5a5.5 5.5 0 0 1 8 0"/><circle cx="8" cy="12" r="1.1" class="fill"/></svg></span>
+        <span class="item" title="Battery"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="4.8" width="12" height="6.4" rx="2.2"/><path d="M14.4 7.4v1.2"/><rect x="2.4" y="6.2" width="7.4" height="3.6" rx="1.1" class="fill"/></svg></span>
+        <span class="item" title="Control Center"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.2" width="12" height="4.2" rx="2.1"/><circle cx="5.6" cy="5.3" r="1" class="fill"/><rect x="2" y="8.6" width="12" height="4.2" rx="2.1"/><circle cx="10.4" cy="10.7" r="1" class="fill"/></svg></span>
+      </div>
+
+      <span class="menubar__clock">Fri 9:41</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Hero: the desktop the menu bar sits on ══ -->
+<header class="desktop">
+  <div class="wrap hero">
+    <div class="hero__copy">
+      <img class="hero__icon" src="eis-icon.png" alt="The Eis app icon: a white ice pop on a blue rounded square." width="96" height="96">
+      <p class="eyebrow">Menu bar manager · macOS</p>
+      <h1 class="hero__title">Too many&nbsp;icons<br>up&nbsp;there.</h1>
+      <p class="hero__lede">Eis hides the menu bar icons you don't need right now, and brings them back the moment you do.</p>
+
+      <div class="cta">
+        <a class="btn btn--primary" href="https://github.com/schacon/eis/releases/latest">Download for macOS</a>
+        <a class="btn btn--ghost" href="https://github.com/schacon/eis">View the source</a>
+      </div>
+      <p class="req">Requires macOS 14 Sonoma or later · Apple silicon and Intel · GPL-3.0</p>
+    </div>
+
+    <!-- The layout editor, sitting on the desktop where a window would -->
+    <div class="win" aria-hidden="true">
+      <div class="win__bar"><span class="lights"><i></i><i></i><i></i></span><span class="win__title">Menu Bar Layout</span></div>
+      <div class="win__body">
+        <p class="win__label">Visible</p>
+        <div class="tray">
+          <span class="chip"><svg viewBox="0 0 16 16"><path d="M1.5 5.5a9 9 0 0 1 13 0M4 8.5a5.5 5.5 0 0 1 8 0"/><circle cx="8" cy="12" r="1.1" class="fill"/></svg></span>
+          <span class="chip"><svg viewBox="0 0 16 16"><rect x="1" y="4.8" width="12" height="6.4" rx="2.2"/><path d="M14.4 7.4v1.2"/><rect x="2.4" y="6.2" width="7.4" height="3.6" rx="1.1" class="fill"/></svg></span>
+          <span class="chip"><svg viewBox="0 0 16 16"><rect x="2" y="3.2" width="12" height="4.2" rx="2.1"/><circle cx="5.6" cy="5.3" r="1" class="fill"/><rect x="2" y="8.6" width="12" height="4.2" rx="2.1"/><circle cx="10.4" cy="10.7" r="1" class="fill"/></svg></span>
+        </div>
+
+        <p class="win__label">Hidden</p>
+        <div class="tray">
+          <span class="chip"><svg viewBox="0 0 16 16"><path d="M8 3v10M8 3l2.7 2.6-5.4 4.8M8 13l2.7-2.6-5.4-4.8"/></svg></span>
+          <span class="chip"><svg viewBox="0 0 16 16"><path d="M13 9.6A5.6 5.6 0 0 1 6.4 3 5.8 5.8 0 1 0 13 9.6Z"/></svg></span>
+          <span class="chip"><svg viewBox="0 0 16 16"><path d="M7 3.2 4 5.8H2v4.4h2L7 12.8z"/><path d="M9.6 6.2a2.6 2.6 0 0 1 0 3.6M11.6 4.4a5.2 5.2 0 0 1 0 7.2"/></svg></span>
+          <span class="chip chip--drag"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3 3"/></svg></span>
+        </div>
+
+        <p class="win__label">Always hidden</p>
+        <div class="tray tray--empty"><span class="tray__hint">Drag items here</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══ Features, shown as what they actually are: panes of an app ══ -->
+<section class="band" id="features">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--dark">What it does</p>
+    <h2 class="h2">Four ways to take the bar back.</h2>
+
+    <div class="grid">
+
+      <article class="pane">
+        <div class="pane__bar"><span class="lights"><i></i><i></i><i></i></span><span class="pane__title">Hidden section</span></div>
+        <div class="pane__body">
+          <div class="demo">
+            <div class="demo__bar">
+              <span class="demo__chev">‹</span>
+              <span class="demo__dot demo__dot--out"></span><span class="demo__dot demo__dot--out"></span><span class="demo__dot demo__dot--out"></span>
+              <span class="demo__dot"></span><span class="demo__dot"></span>
+            </div>
+          </div>
+          <h3 class="pane__h">Hide what you don't need</h3>
+          <p>Drag icons past the divider and they disappear. Hover the bar, click an empty spot, or scroll across it to bring them back. A second, always‑hidden section holds the ones you almost never want to see.</p>
+        </div>
+      </article>
+
+      <article class="pane">
+        <div class="pane__bar"><span class="lights"><i></i><i></i><i></i></span><span class="pane__title">Eis Bar</span></div>
+        <div class="pane__body">
+          <div class="demo">
+            <div class="demo__bar demo__bar--notch">
+              <span class="notch"></span>
+              <span class="demo__dot"></span><span class="demo__dot"></span>
+            </div>
+            <div class="demo__float">
+              <span class="demo__dot"></span><span class="demo__dot"></span><span class="demo__dot"></span>
+            </div>
+          </div>
+          <h3 class="pane__h">Room for the notch</h3>
+          <p>On a MacBook with a notch there is nowhere left to put things. Eis shows your hidden icons in a separate bar below the menu bar instead of fighting for space beside the camera.</p>
+        </div>
+      </article>
+
+      <article class="pane">
+        <div class="pane__bar"><span class="lights"><i></i><i></i><i></i></span><span class="pane__title">Menu bar layout</span></div>
+        <div class="pane__body">
+          <div class="demo">
+            <div class="demo__bar">
+              <span class="demo__dot"></span>
+              <span class="demo__slot"></span>
+              <span class="demo__dot demo__dot--lift"></span>
+              <span class="demo__dot"></span><span class="demo__dot"></span>
+            </div>
+          </div>
+          <h3 class="pane__h">Put them in order</h3>
+          <p>Rearrange every icon by dragging it, including the ones macOS normally won't let you move. Set the spacing between items, or search the whole bar by name when you can't remember which glyph is which.</p>
+        </div>
+      </article>
+
+      <article class="pane">
+        <div class="pane__bar"><span class="lights"><i></i><i></i><i></i></span><span class="pane__title">Appearance</span></div>
+        <div class="pane__body">
+          <div class="demo">
+            <div class="demo__bar demo__bar--tinted">
+              <span class="demo__dot"></span><span class="demo__dot"></span><span class="demo__dot"></span><span class="demo__dot"></span>
+            </div>
+          </div>
+          <h3 class="pane__h">Make it look like yours</h3>
+          <p>Tint the menu bar with a solid colour or a gradient, give it a border and a shadow, or reshape it entirely — rounded, or split into separate islands around the notch.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ Roadmap: real checkbox state, straight from the repo ══ -->
+<section class="band band--frost" id="roadmap">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--dark">Roadmap</p>
+    <h2 class="h2">Shipped, and still to come.</h2>
+    <p class="h2sub">Eis is in active development. Everything ticked below works today.</p>
+
+    <div class="road">
+      <div class="road__col">
+        <h3 class="road__h">Item management</h3>
+        <ul class="checks">
+          <li class="on">Hide menu bar items</li>
+          <li class="on">Always-hidden section</li>
+          <li class="on">Reveal on hover</li>
+          <li class="on">Reveal on click</li>
+          <li class="on">Reveal on scroll or swipe</li>
+          <li class="on">Automatic rehide</li>
+          <li class="on">Hide overlapping app menus</li>
+          <li class="on">Drag and drop arranging</li>
+          <li class="on">Separate bar for hidden items</li>
+          <li class="on">Search menu bar items</li>
+          <li class="on">Item spacing <em>(beta)</em></li>
+          <li>Layout profiles</li>
+          <li>Individual spacer items</li>
+          <li>Item groups</li>
+          <li>Reveal on trigger conditions</li>
+        </ul>
+      </div>
+
+      <div class="road__col">
+        <h3 class="road__h">Appearance</h3>
+        <ul class="checks">
+          <li class="on">Solid and gradient tint</li>
+          <li class="on">Shadow</li>
+          <li class="on">Border</li>
+          <li class="on">Rounded and split shapes</li>
+          <li>Remove the bar background</li>
+          <li>Rounded screen corners</li>
+          <li>Separate light and dark settings</li>
+        </ul>
+
+        <h3 class="road__h">Hotkeys</h3>
+        <ul class="checks">
+          <li class="on">Toggle individual sections</li>
+          <li class="on">Show the search panel</li>
+          <li class="on">Enable or disable the Eis Bar</li>
+          <li class="on">Show or hide divider icons</li>
+          <li class="on">Toggle application menus</li>
+          <li>Enable or disable auto rehide</li>
+          <li>Temporarily show one item</li>
+        </ul>
+
+        <h3 class="road__h">Everything else</h3>
+        <ul class="checks">
+          <li class="on">Launch at login</li>
+          <li class="on">Automatic updates</li>
+          <li>Menu bar widgets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Install ══ -->
+<section class="band" id="install">
+  <div class="wrap install">
+    <div>
+      <p class="eyebrow eyebrow--dark">Install</p>
+      <h2 class="h2">Three steps, then forget about it.</h2>
+      <ol class="steps">
+        <li><span>Download <code>Eis.zip</code> from the <a href="https://github.com/schacon/eis/releases/latest">latest release</a> and unzip it.</span></li>
+        <li><span>Move <strong>Eis</strong> into your Applications folder and open it.</span></li>
+        <li><span>Grant accessibility and screen recording access when asked. Eis needs both to move and draw menu bar items.</span></li>
+      </ol>
+      <p class="fine">Prefer to build it yourself? Clone the repo and open <code>Ice.xcodeproj</code> in Xcode 15 or later.</p>
+    </div>
+    <aside class="card">
+      <p class="card__label">Why macOS 14?</p>
+      <p>Eis leans on system APIs that only exist from Sonoma onward. There are no plans to support earlier versions.</p>
+      <p class="card__label">Where it came from</p>
+      <p>Eis is a fork of <a href="https://github.com/jordanbaird/Ice">Ice</a> by Jordan Baird, rebranded and carried forward under the same GPL-3.0 licence.</p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <span><strong>Eis</strong> — a tidier menu bar for macOS</span>
+    <nav class="foot__nav">
+      <a href="https://github.com/schacon/eis">GitHub</a>
+      <a href="https://github.com/schacon/eis/releases">Releases</a>
+      <a href="https://github.com/schacon/eis/issues">Issues</a>
+      <a href="https://github.com/schacon/eis/blob/main/LICENSE">GPL-3.0</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // The divider does what the real one does: collapses the section to its left.
+  var divider = document.getElementById('divider');
+  var hidden = document.getElementById('hiddenItems');
+  divider.addEventListener('click', function () {
+    // The annotation has done its job the moment it is used.
+    document.getElementById('hint').classList.add('hint--spent');
+    var nowHidden = hidden.classList.toggle('items--collapsed');
+    divider.classList.toggle('divider--on', nowHidden);
+    divider.setAttribute('aria-pressed', String(nowHidden));
+    divider.setAttribute('aria-label', nowHidden
+      ? 'Show the hidden menu bar icons'
+      : 'Hide the menu bar icons to the right');
+  });
+
+  // A real menu bar takes its colour from the desktop behind it. So does this one.
+  var bar = document.getElementById('menubar');
+  var desktop = document.querySelector('.desktop');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      bar.classList.toggle('menubar--light', !entries[0].isIntersecting);
+    }, { rootMargin: '-38px 0px 0px 0px' }).observe(desktop);
+  }
+</script>
+
+</body>
+</html>
