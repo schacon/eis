@@ -106,7 +106,7 @@ final class GeneralSettingsManager: ObservableObject {
             do {
                 iceIcon = try decoder.decode(ControlItemImageSet.self, from: data)
             } catch {
-                Logger.generalSettingsManager.error("Error decoding Ice icon: \(error)")
+                Logger.generalSettingsManager.error("Error decoding Eis icon: \(error)")
             }
             if case .custom = iceIcon.name {
                 lastCustomIceIcon = iceIcon
@@ -137,7 +137,7 @@ final class GeneralSettingsManager: ObservableObject {
                     let data = try encoder.encode(iceIcon)
                     Defaults.set(data, forKey: .iceIcon)
                 } catch {
-                    Logger.generalSettingsManager.error("Error encoding Ice icon: \(error)")
+                    Logger.generalSettingsManager.error("Error encoding Eis icon: \(error)")
                 }
             }
             .store(in: &c)
